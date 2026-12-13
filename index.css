@@ -1,288 +1,426 @@
-<!doctype html>
-<html lang="ru">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Самолёты 5-го поколения</title>
-		<link rel="stylesheet" href="index.css" />
-	</head>
-	<body>
-		<header class="topbar">
-			<div class="topbar-inner">
-				<input type="checkbox" id="menu-toggle" class="menu-toggle" />
-				<label for="menu-toggle" class="burger" aria-label="Меню">
-					<span></span>
-					<span></span>
-					<span></span>
-				</label>
-				<nav class="nav-links">
-					<a href="#glav" class="nav">Главная</a>
-					<a href="#about" class="nav">О поколении</a>
-					<a href="#planes" class="nav">Самолёты</a>
-					<a href="#compare" class="nav">Сравнение</a>
-					<a href="#facts" class="nav">Факты</a>
-					<a href="#contacs" class="nav">Контакты</a>
-				</nav>
-			</div>
-		</header>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
 
-		<section class="hero" id="glav">
-			<div class="hero-content">
-				<h1>Самолёты 5-го поколения</h1>
-				<p>
-					Вершина современной боевой авиации: малозаметность, сверхзвуковая
-					крейсерская скорость и передовая электроника.
-				</p>
-			</div>
-		</section>
+html {
+	scroll-behavior: smooth;
+}
 
-		<section class="section about" id="about">
-			<h2 class="section-title">Что такое пятое поколение</h2>
-			<div class="about-grid">
-				<div class="about-text">
-					<p>
-						<strong
-							>Истребитель пятого поколения — это боевой самолёт, сочетающий
-							малую заметность для радаров (stealth), сверхзвуковую крейсерскую
-							скорость без использования форсажа и объединённую электронику,
-							которая собирает данные со всех систем и даёт пилоту полную
-							картину боя.</strong
-						>
-					</p>
-					<p>
-						<strong
-							>На сегодняшний день такими машинами обладают лишь несколько
-							стран: США, Китай и Россия. Каждая из них отражает свой подход к
-							войне в воздухе — от универсальности F-35 до сверхманёвренности
-							Су-57.</strong
-						>
-					</p>
-				</div>
-				<img
-					class="about-img"
-					src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80"
-					alt="Истребитель"
-				/>
-			</div>
-		</section>
+body {
+	font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+	background-color: #0f172a;
+	color: #e2e8f0;
+	line-height: 1.6;
+}
 
-		<section class="section video-section">
-			<h2 class="section-title">Посмотрим видео о самолётах 5-го поколения</h2>
-			<div class="video-wrapper">
-				<iframe
-					src="https://www.youtube.com/embed/5Gk4N3j7mJg"
-					allow="
-						autoplay;
-						encrypted-media;
-						fullscreen;
-						picture-in-picture;
-						screen-wake-lock;
-					"
-					frameborder="0"
-					allowfullscreen
-				></iframe>
-			</div>
-		</section>
+a {
+	text-decoration: none;
+	color: inherit;
+}
 
-		<section class="section" id="planes">
-			<h2 class="section-title">Ключевые самолёты</h2>
-			<div class="cart-wrapper">
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=800&q=80"
-						alt="F-22 Raptor"
-					/>
-					<div class="cart-body">
-						<h3>F-22 Raptor (США)</h3>
-						<p>
-							Первый в мире истребитель пятого поколения, принят на вооружение в
-							2005 году. Узкоспециализированная машина для завоевания господства
-							в воздухе. Производство прекращено, в строю менее 180 единиц.
-						</p>
-					</div>
-				</article>
+img {
+	max-width: 100%;
+	display: block;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1570717944906-7e2b3e4e7b6b?auto=format&fit=crop&w=800&q=80"
-						alt="F-35 Lightning II"
-					/>
-					<div class="cart-body">
-						<h3>F-35 Lightning II (США)</h3>
-						<p>
-							Самый распространённый самолёт пятого поколения в мире: более 880
-							единиц в активной службе. Многоцелевой истребитель с мощной
-							электроникой и колоссальным бюджетом на развитие.
-						</p>
-					</div>
-				</article>
+.topbar {
+	position: sticky;
+	top: 0;
+	width: 100%;
+	z-index: 1001;
+	background: #1e293b;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1583508915901-b5f84c1dcde1?auto=format&fit=crop&w=800&q=80"
-						alt="J-20"
-					/>
-					<div class="cart-body">
-						<h3>J-20 «Mighty Dragon» (Китай)</h3>
-						<p>
-							Тяжёлый истребитель, построено более 300 единиц. Обладает большой
-							боевой нагрузкой (до 24 000 фунтов) и способен к сверхзвуковому
-							крейсерскому полёту на скорости Маха 1.8.
-						</p>
-					</div>
-				</article>
+.topbar-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 20px 24px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	min-height: 72px;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&w=800&q=80"
-						alt="Су-57"
-					/>
-					<div class="cart-body">
-						<h3>Су-57 «Felon» (Россия)</h3>
-						<p>
-							Принят на вооружение в 2020 году. Делает ставку на
-							сверхманёвренность благодаря двигателям с управляемым вектором
-							тяги и мощную авионику. Регулярно применяется в реальных боевых
-							условиях.
-						</p>
-					</div>
-				</article>
-			</div>
-		</section>
+.menu-toggle {
+	display: none;
+}
 
-		<section class="section" id="compare">
-			<h2 class="section-title">Сравнение характеристик</h2>
-			<div class="cart-wrapper">
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"
-						alt="Скорость"
-					/>
-					<div class="cart-body">
-						<h3>Скорость</h3>
-						<p>
-							F-35: Скорость Маха 1.6 · Су-57: Скорость Маха 2 · J-20: Скорость
-							Маха 2. Все машины способны развивать сверхзвук, но лишь Су-57 и
-							J-20 могут долго лететь на нём без форсажа.
-						</p>
-					</div>
-				</article>
+.nav-links {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80"
-						alt="Нагрузка"
-					/>
-					<div class="cart-body">
-						<h3>Боевая нагрузка</h3>
-						<p>
-							F-35: 18 000 фунтов · Су-57: 22 000 фунтов · J-20: 24 000 фунтов.
-							Китайский истребитель несёт больше всего вооружения.
-						</p>
-					</div>
-				</article>
+.nav {
+	color: #e2e8f0;
+	font-size: 16px;
+	font-weight: 500;
+	padding: 10px 16px;
+	border-radius: 10px;
+	transition:
+		background 0.2s,
+		color 0.2s;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
-						alt="Stealth"
-					/>
-					<div class="cart-body">
-						<h3>Малозаметность (ЭПР)</h3>
-						<p>
-							F-35: ~0.0015 м² · J-20: ~0.05 м² · Су-57: ~0.1 м². Чем меньше
-							значение, тем сложнее обнаружить самолёт радаром.
-						</p>
-					</div>
-				</article>
-			</div>
-		</section>
+.nav:hover {
+	background: rgba(255, 255, 255, 0.15);
+	color: #ffffff;
+}
 
-		<section class="section" id="facts">
-			<h2 class="section-title">Интересные факты</h2>
-			<div class="cart-wrapper">
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1521727857535-28d2047314ac?auto=format&fit=crop&w=800&q=80"
-						alt="F-22"
-					/>
-					<div class="cart-body">
-						<h3>Первый в мире</h3>
-						<p>
-							F-22 Raptor стал первым серийным истребителем пятого поколения,
-							принятым на вооружение ещё в 2005 году.
-						</p>
-					</div>
-				</article>
+.burger {
+	display: none;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 34px;
+	height: 24px;
+	cursor: pointer;
+	padding: 0;
+	z-index: 10000;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=800&q=80"
-						alt="F-35"
-					/>
-					<div class="cart-body">
-						<h3>Самый массовый</h3>
-						<p>
-							F-35 — самый распространённый самолёт пятого поколения: более 880
-							единиц в активной службе по состоянию на 2026 год.
-						</p>
-					</div>
-				</article>
+.burger span {
+	display: block;
+	height: 4px;
+	width: 100%;
+	background: #ffffff;
+	border-radius: 2px;
+	transition: 0.3s;
+}
 
-				<article class="cart">
-					<img
-						src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80"
-						alt="Будущее"
-					/>
-					<div class="cart-body">
-						<h3>Кто следующий</h3>
-						<p>
-							Южная Корея (KF-21), Турция (KAAN) и Европа (GCAP) разрабатывают
-							свои машины, но пока они находятся в «серой зоне» между 4.5 и 5
-							поколением.
-						</p>
-					</div>
-				</article>
-			</div>
-		</section>
+.menu-toggle:checked + .burger span:nth-child(1) {
+	transform: translateY(10px) rotate(45deg);
+}
 
-		<section class="section contacts" id="contacs">
-			<h2 class="section-title">Контакты</h2>
-			<form class="contact-form">
-				<div class="form-group">
-					<label for="username">Ваше имя</label>
-					<input type="text" id="username" placeholder="Введите имя" />
-				</div>
+.menu-toggle:checked + .burger span:nth-child(2) {
+	opacity: 0;
+}
 
-				<div class="form-group">
-					<label for="mail">Электронная почта</label>
-					<input type="email" id="mail" placeholder="example@gmail.com" />
-				</div>
+.menu-toggle:checked + .burger span:nth-child(3) {
+	transform: translateY(-10px) rotate(-45deg);
+}
 
-				<div class="form-group">
-					<label for="message">Сообщение</label>
-					<textarea
-						id="message"
-						rows="3"
-						placeholder="Напишите что-нибудь..."
-					></textarea>
-				</div>
+.hero {
+	min-height: 520px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	text-align: center;
+	background: url(https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1920&q=80)
+		center/cover no-repeat;
+	color: #fff;
+	padding: 60px 24px 40px;
+	scroll-margin-top: 90px;
+}
 
-				<button class="btn-primary" type="submit">Отправить</button>
-			</form>
-		</section>
+.hero-content {
+	max-width: 700px;
+	background: rgba(15, 23, 42, 0.8);
+	padding: 32px 40px;
+	border-radius: 16px;
+}
 
-		<footer class="footer">
-			<div class="footer-inner">
-				<nav class="footer-nav">
-					<a href="#glav">Главная</a>
-					<a href="#about">О поколении</a>
-					<a href="#planes">Самолёты</a>
-					<a href="#compare">Сравнение</a>
-					<a href="#facts">Факты</a>
-					<a href="#contacs">Контакты</a>
-				</nav>
-			</div>
-		</footer>
-	</body>
-</html>
+.hero h1 {
+	font-size: clamp(28px, 5vw, 52px);
+	font-weight: 800;
+	line-height: 1.15;
+	margin-bottom: 16px;
+	letter-spacing: -1px;
+}
+
+.hero p {
+	font-size: clamp(15px, 2vw, 19px);
+	opacity: 0.95;
+	margin-bottom: 0;
+}
+
+.btn-primary {
+	display: inline-block;
+	background: #fff;
+	color: #1e293b;
+	font-weight: 700;
+	padding: 14px 32px;
+	border-radius: 999px;
+	border: none;
+	cursor: pointer;
+	font-size: 16px;
+	transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+	transform: translateY(-2px);
+}
+
+.section {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 64px 24px;
+	scroll-margin-top: 90px;
+}
+
+.section-title {
+	font-size: clamp(24px, 3vw, 34px);
+	font-weight: 800;
+	text-align: center;
+	margin-bottom: 36px;
+	color: #e2e8f0;
+	letter-spacing: -0.5px;
+}
+
+.about-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 32px;
+	align-items: center;
+	background: #1e293b;
+	border-radius: 16px;
+	padding: 32px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.about-text p {
+	color: #cbd5e1;
+	margin-bottom: 16px;
+	font-size: 16px;
+}
+
+.about-text p:last-child {
+	margin-bottom: 0;
+}
+
+.about-img {
+	border-radius: 16px;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	max-height: 340px;
+}
+
+.video-wrapper {
+	max-width: 900px;
+	margin: 0 auto;
+	border-radius: 16px;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	background: #000;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper iframe {
+	width: 100%;
+	height: 100%;
+	border: none;
+	display: block;
+}
+
+.cart-wrapper {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 28px;
+}
+
+.cart {
+	background: #1e293b;
+	border-radius: 16px;
+	overflow: hidden;
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.cart:hover {
+	transform: translateY(-6px) scale(1.03);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.cart img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+}
+
+.cart-body {
+	padding: 20px 22px 24px;
+}
+
+.cart h3 {
+	font-size: 19px;
+	font-weight: 700;
+	margin-bottom: 10px;
+	color: #f1f5f9;
+}
+
+.cart p {
+	color: #94a3b8;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.contacts {
+	max-width: 700px;
+}
+
+.contact-form {
+	background: #1e293b;
+	border-radius: 16px;
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.form-group label {
+	font-weight: 600;
+	font-size: 14px;
+	color: #cbd5e1;
+}
+
+.form-group input,
+.form-group textarea {
+	padding: 12px 16px;
+	border: 2px solid #334155;
+	border-radius: 12px;
+	font-size: 15px;
+	font-family: inherit;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+	background: #0f172a;
+	color: #e2e8f0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+	outline: none;
+	border-color: #38bdf8;
+	box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+	background: #1e293b;
+}
+
+#message {
+	resize: vertical;
+	min-height: 80px;
+}
+
+.contact-form .btn-primary {
+	background: #38bdf8;
+	color: #0f172a;
+	align-self: flex-start;
+	padding: 14px 36px;
+}
+
+.contact-form .btn-primary:hover {
+	background: #0ea5e9;
+}
+
+.footer {
+	background: #020617;
+	color: #94a3b8;
+	margin-top: 40px;
+	padding: 24px 24px 20px;
+}
+
+.footer-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.footer-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	justify-content: center;
+}
+
+.footer-nav a {
+	color: #94a3b8;
+	font-size: 14px;
+	transition: color 0.2s;
+}
+
+.footer-nav a:hover {
+	color: #fff;
+}
+
+@media (max-width: 1024px) {
+	.cart-wrapper {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 900px) {
+	.about-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.about-img {
+		max-height: 280px;
+	}
+}
+
+@media (max-width: 768px) {
+	.burger {
+		display: flex;
+	}
+
+	.nav-links {
+		position: fixed;
+		top: 0;
+		right: -100%;
+		width: 72%;
+		max-width: 320px;
+		height: 100vh;
+		background: #1e293b;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+		padding: 100px 24px 24px;
+		transition: right 0.3s ease;
+		z-index: 9999;
+	}
+
+	.menu-toggle:checked ~ .nav-links {
+		right: 0;
+	}
+
+	.nav {
+		font-size: 18px;
+		padding: 14px 18px;
+	}
+
+	.section {
+		padding: 48px 20px;
+	}
+
+	.hero {
+		min-height: 420px;
+		padding: 40px 20px 30px;
+	}
+
+	.hero-content {
+		padding: 24px 28px;
+	}
+}
+
+@media (max-width: 480px) {
+	.cart img {
+		height: 180px;
+	}
+
+	.contact-form .btn-primary {
+		width: 100%;
+		text-align: center;
+	}
+}
