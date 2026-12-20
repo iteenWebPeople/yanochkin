@@ -286,20 +286,35 @@
 
 		<section class="section contacts" id="contacs">
 			<h2 class="section-title">Контакты</h2>
-			<form class="contact-form">
+			<form
+				action="https://silentforms.com/api/submit"
+				method="POST"
+				class="contact-form"
+			>
+				<input
+					type="hidden"
+					name="accessKey"
+					value="da465de721674556a840474639fdc64002ef157bc6308cde99208b20daaec6ca"
+				/>
 				<div class="form-group">
-					<label for="username">Ваше имя</label>
-					<input type="text" id="username" placeholder="Введите имя" />
+					<label for="name">Ваше имя</label>
+					<input type="text" name="name" id="name" placeholder="Введите имя" />
 				</div>
 
 				<div class="form-group">
 					<label for="mail">Электронная почта</label>
-					<input type="email" id="mail" placeholder="example@gmail.com" />
+					<input
+						type="email"
+						name="email"
+						id="mail"
+						placeholder="example@gmail.com"
+					/>
 				</div>
 
 				<div class="form-group">
 					<label for="message">Сообщение</label>
 					<textarea
+						name="message"
 						id="message"
 						rows="3"
 						placeholder="Напишите что-нибудь..."
